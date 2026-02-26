@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">☁️</div>
+          <div>
+            <h1>Weather</h1>
+            <p class="subtitle">Current conditions + 5-day outlook</p>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <div class="toggleBlock">
+            <span class="toggleLabel">Light</span>
+            <label class="switch" aria-label="Toggle dark mode">
+              <input type="checkbox" id="themeToggle" />
+              <span class="slider"></span>
+            </label>
+            <span class="toggleLabel">Dark</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="card glass">
+        <div class="searchRow">
+          <div class="autocomplete">
+            <label class="srOnly" for="locationField">Search city</label>
+            <input
+              class="inputField"
+              id="locationField"
+              placeholder="Search city (e.g., Paris or Paris, FR)"
+              type="text"
+              autocomplete="off"
+            />
+            <div id="suggestions" class="suggestions" role="listbox"></div>
+          </div>
+
+          <button id="searchBtn" class="btnPrimary" type="button">
+            Search
+          </button>
+        </div>
+
+        <div class="controlsRow">
+          <div class="toggleBlock">
+            <span class="toggleLabel unitLabel" id="metricLabel">Metric</span>
+            <label class="switch" aria-label="Toggle units">
+              <input type="checkbox" id="unitToggle" />
+              <span class="slider"></span>
+            </label>
+            <span class="toggleLabel unitLabel" id="imperialLabel"
+              >Imperial</span
+            >
+          </div>
+
+          <div class="hint">Tip: use ↑/↓ + Enter to pick a result</div>
+        </div>
+
+        <!-- Recent searches -->
+        <div class="recentRow" id="recentRow" style="display: none">
+          <div class="recentHeader">
+            <div class="recentTitle">Recent</div>
+            <button class="btnGhost" id="clearRecentBtn" type="button">
+              Clear
+            </button>
+          </div>
+          <div class="chips" id="recentChips"></div>
+        </div>
+
+        <p id="errorMessage" class="error" role="alert"></p>
+      </section>
+
+      <section
+        class="card glass fadeTarget"
+        id="weatherContainer"
+        style="display: none"
+      >
+        <!-- Loading skeleton -->
+        <div id="loadingSkeleton" class="skeletonWrap" style="display: none">
+          <div class="skeletonHeader">
+            <div class="sk sk-line w-40"></div>
+            <div class="sk sk-line w-55"></div>
+          </div>
+
+          <div class="skeletonBig">
+            <div class="sk sk-block w-30 h-44"></div>
+            <div class="sk sk-line w-35"></div>
+          </div>
+
+          <div class="skeletonForecast">
+            <div class="sk sk-line w-30"></div>
+            <div class="skeletonGrid">
+              <div class="skCard"></div>
+              <div class="skCard"></div>
+              <div class="skCard"></div>
+              <div class="skCard"></div>
+              <div class="skCard"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real content -->
+        <div id="weatherContent">
+          <div class="currentHeader">
+            <div>
+              <h2 id="cityName" class="location"></h2>
+              <p id="condition" class="condition"></p>
+            </div>
+
+            <div class="currentBig">
+              <div id="temperature" class="tempBig"></div>
+              <div id="windSpeed" class="wind"></div>
+            </div>
+          </div>
+
+          <div class="forecast">
+            <h3 class="forecastTitle">5-Day Forecast</h3>
+            <div id="forecastGrid" class="forecastGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">Data: Open-Meteo</footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
